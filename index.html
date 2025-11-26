@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXA | مرجع کامل راهکارهای فناوری و علوم کامپیوتر</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/QMShd7NP/Untitled-design-(3).png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/QMShd7NP/Untitled-design-(3).png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/QMShd7NP/Untitled-design-(3).png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://i.postimg.cc/QMShd7NP/Untitled-design-(3).png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        /* متغیرهای CSS پیشرفته */
+        :root {
+            --color-primary-green: #00FF7F;
+            --color-secondary-blue: #00BFFF;
+            --color-accent-orange: #FFA500;
+            --color-financial-gold: #FFD700;
+            --color-ai-purple: #9D4EDD;
+            --color-security-red: #FF4444;
+            --color-network-cyan: #00FFFF;
+            --color-data-science-teal: #20B2AA;
+            --color-iot-emerald: #50C878;
+            --color-blockchain-amber: #FFBF00;
+            --color-dark-bg: #0A0A1F;
+            --color-darker-bg: #050510;
+            --color-dark-surface: #1C1C3A;
+            --color-dark-hover: #2A2A50;
+            --color-text-light: #F0F0FF;
+            --color-text-muted: #B0B0D0;
+            --font-family: 'Vazirmatn', sans-serif;
+            --transition-speed: 0.4s;
+            --header-height: 80px;
+            --border-radius: 15px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --box-shadow-hover: 0 20px 50px rgba(0, 255, 127, 0.3);
+        }
+
+        /* Reset و تنظیمات پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            text-align: right;
+            direction: rtl;
+            background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-darker-bg) 100%);
+            min-height: 100vh;
+        }
+
+        /* Particles.js Container */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        /* Three.js 3D Background */
+        #3d-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+        }
+
+        /* Container و Layout */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 120px 5%;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--color-text-light);
+            position: relative;
+            font-weight: 800;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title span {
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--color-primary-green), var(--color-accent-orange));
+            border-radius: 3px;
+            box-shadow: 0 5px 15px rgba(0, 255, 127, 0.5);
+        }
+
+        /* Grid System پیشرفته */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* دکمه‌های پیشرفته */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            color: var(--color-dark-bg);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        /* انواع دکمه‌های تخصصی */
+        .btn-network { background: linear-gradient(45deg, var(--color-network-cyan), #008B8B); }
+        .btn-data-science { background: linear-gradient(45deg, var(--color-data-science-teal), #008080); }
+        .btn-iot { background: linear-gradient(45deg, var(--color-iot-emerald), #228B22); }
+        .btn-blockchain { background: linear-gradient(45deg, var(--color-blockchain-amber), #FF8C00); }
+        .btn-ai { background: linear-gradient(45deg, var(--color-ai-purple), #7B2CBF); }
+        .btn-security { background: linear-gradient(45deg, var(--color-security-red), #CC0000); }
+        .btn-financial { background: linear-gradient(45deg, var(--color-financial-gold), #FFA500); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-secondary-blue);
+            border: 2px solid var(--color-secondary-blue);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-blue);
+            color: var(--color-dark-bg);
+        }
+
+        /* هدر و ناوبری پیشرفته */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 31, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-speed);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background: rgba(10, 10, 31, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+            transition: height var(--transition-speed);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--color-text-light);
+            font-weight: 600;
+            padding: 10px 0;
+            position: relative;
+            transition: color var(--transition-speed);
+            font-size: 1.1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--color-accent-orange);
+            transition: width var(--transition-speed);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary-green);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background: var(--color-text-light);
+            margin: 5px;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* صفحه اصلی پیشرفته */
+        #home {
+            background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-darker-bg) 100%);
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--color-text-light), var(--color-primary-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text h1 span {
+            display: block;
+            background: linear-gradient(45deg, var(--color-accent-orange), var(--color-financial-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 165, 0, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 165, 0, 0.8), 0 0 40px rgba(255, 165, 0, 0.6); }
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--color-text-muted);
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-cube {
+            width: 450px;
+            height: 450px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(45deg, rgba(0, 255, 127, 0.1), rgba(0, 191, 255, 0.1));
+            border: 2px solid rgba(0, 255, 127, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(0, 255, 127, 0.2);
+        }
+
+        .cube-face img {
+            width: 80%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(225px); }
+        .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(225px); }
+        .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(225px); }
+        .cube-face:nth-child(4) { transform: rotateY(270deg) translateZ(225px); }
+        .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(225px); }
+        .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(225px); }
+
+        @keyframes rotate3d {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        /* کارت‌های خدمات پیشرفته */
+        .service-card {
+            background: linear-gradient(135deg, var(--color-dark-surface), var(--color-dark-hover));
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--color-accent-orange);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-left-color: var(--color-primary-green);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            color: var(--color-text-muted);
+            position: relative;
+            padding-right: 25px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--color-primary-green);
+            font-weight: bold;
+        }
+
+        /* بخش‌های تخصصی */
+        .specialty-section {
+            background: linear-gradient(135deg, var(--color-darker-bg), #0A0A2A);
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialty-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 127, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .specialty-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* چارت‌های پیشرفته */
+        .chart-container {
+            background: var(--color-dark-surface);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primary-green), var(--color-secondary-blue));
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+            text-align: center;
+        }
+
+        /* تیم و بنیان‌گذاران */
+        .team-section {
+            background: linear-gradient(135deg, var(--color-dark-surface), var(--color-dark-hover));
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            margin: 40px 0;
+        }
+
+        .founder-card {
+            background: linear-gradient(135deg, var(--color-dark-surface), #25254D);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            bottom: -2px;
+            left: -2px;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            border-radius: var(--border-radius);
+            z-index: -1;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .founder-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            border: 5px solid var(--color-primary-green);
+            padding: 5px;
+            background: var(--color-dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .founder-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--color-text-light);
+        }
+
+        .founder-role {
+            font-size: 1.2rem;
+            color: var(--color-primary-green);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* پنل مدیریت فوق پیشرفته */
+        .cms-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cms-modal-content {
+            background: linear-gradient(135deg, var(--color-dark-surface), var(--color-dark-hover));
+            margin: 2% auto;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border: 3px solid var(--color-accent-orange);
+            box-shadow: 0 0 100px rgba(255, 165, 0, 0.5);
+            max-width: 1400px;
+            width: 95%;
+            position: relative;
+            animation: modalAppear 0.5s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2.5rem;
+            color: var(--color-text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            color: var(--color-security-red);
+        }
+
+        .cms-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .cms-tab-btn {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cms-tab-btn::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--color-primary-green);
+            transition: width 0.3s;
+        }
+
+        .cms-tab-btn.active::before {
+            width: 100%;
+        }
+
+        .cms-tab-btn.active,
+        .cms-tab-btn:hover {
+            color: var(--color-primary-green);
+            background: rgba(0, 255, 127, 0.1);
+        }
+
+        .cms-tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .cms-tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cms-widget {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .cms-widget h4 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--color-primary-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--color-text-light);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary-green);
+            box-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* بخش‌های خاص */
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            text-align: center;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(45deg, var(--color-primary-green), var(--color-secondary-blue));
+            color: var(--color-dark-bg);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin: 5px;
+        }
+
+        /* Network Topology Visualization */
+        .network-topology {
+            width: 100%;
+            height: 400px;
+            background: var(--color-dark-surface);
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .node {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--color-network-cyan), var(--color-secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark-bg);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .connection {
+            position: absolute;
+            background: var(--color-network-cyan);
+            height: 3px;
+            transform-origin: 0 0;
+        }
+
+        /* انیمیشن‌های پیشرفته */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تکنولوژی استک */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            background: rgba(0, 255, 127, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 1400px) {
+            .hero-text h1 {
+                font-size: 4rem;
+            }
+            
+            .floating-cube {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .cube-face {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(200px); }
+            .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(200px); }
+            .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(200px); }
+            .cube-face:nth-child(4) { transform: rotateY(270deg) translateZ(200px); }
+            .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(200px); }
+            .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(200px); }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            
+            .floating-cube {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .cube-face {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(175px); }
+            .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(175px); }
+            .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(175px); }
+            .cube-face:nth-child(4) { transform: rotateY(270deg) translateZ(175px); }
+            .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(175px); }
+            .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(175px); }
+        }
+
+        @media (max-width: 992px) {
+            .hero-main {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: var(--header-height);
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - var(--header-height));
+                background: rgba(10, 10, 31, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 40px;
+                transition: right 0.5s ease-in-out;
+                z-index: 100;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .burger {
+                display: block;
+            }
+            
+            .burger.active .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .burger.active .line2 {
+                opacity: 0;
+            }
+            
+            .burger.active .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .cms-modal-content {
+                padding: 20px;
+            }
+            
+            .cms-tabs {
+                flex-direction: column;
+            }
+            
+            .floating-cube {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .cube-face {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .cube-face:nth-child(1) { transform: rotateY(0deg) translateZ(150px); }
+            .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(150px); }
+            .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(150px); }
+            .cube-face:nth-child(4) { transform: rotateY(270deg) translateZ(150px); }
+            .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(150px); }
+            .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(150px); }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+            
+            .specialty-section,
+            .team-section {
+                padding: 40px 20px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Three.js 3D Background -->
+    <div id="3d-background"></div>
+
+    <!-- Particles.js Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="https://i.postimg.cc/QMShd7NP/Untitled-design-(3).png" alt="NEXA" class="logo-img">
+                    <div class="logo-text">NEXA<span>TECH</span></div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">خانه</a></li>
+                    <li><a href="#about" class="nav-link">درباره ما</a></li>
+                    <li><a href="#services" class="nav-link">خدمات</a></li>
+                    <li><a href="#specialties" class="nav-link">تخصص‌ها</a></li>
+                    <li><a href="#tech-stack" class="nav-link">تکنولوژی‌ها</a></li>
+                    <li><a href="#team" class="nav-link">تیم</a></li>
+                    <li><a href="#stats" class="nav-link">آمار</a></li>
+                    <li><a href="#contact" class="nav-link">تماس</a></li>
+                    <li><a href="#" class="btn btn-secondary" id="open-cms-btn">پنل مدیریت</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-main">
+                <div class="hero-text">
+                    <h1>پیشرفته‌ترین راهکارهای <span>علوم کامپیوتر</span></h1>
+                    <p>
+                        NEXA مرجع کامل خدمات تخصصی در تمام زمینه‌های علوم کامپیوتر - از شبکه‌های پیشرفته و امنیت سایبری 
+                        تا هوش مصنوعی، داده‌کاوی، اینترنت اشیاء، بلاکچین و توسعه نرم‌افزارهای سازمانی.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn">شروع همکاری</a>
+                        <a href="#services" class="btn btn-secondary">خدمات ما</a>
+                        <a href="#specialties" class="btn btn-ai">هوش مصنوعی</a>
+                        <a href="#specialties" class="btn btn-network">شبکه‌های کامپیوتری</a>
+                        <a href="#specialties" class="btn btn-data-science">علم داده</a>
+                        <a href="#specialties" class="btn btn-iot">اینترنت اشیاء</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-cube">
+                        <div class="cube-face">
+                            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AI Technology">
+                        </div>
+                        <div class="cube-face">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Data Analytics">
+                        </div>
+                        <div class="cube-face">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mobile Development">
+                        </div>
+                        <div class="cube-face">
+                            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cyber Security">
+                        </div>
+                        <div class="cube-face">
+                            <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cloud Computing">
+                        </div>
+                        <div class="cube-face">
+                            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Networking">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">درباره <span>NEXA</span></h2>
+            <div class="grid-2">
+                <div class="service-card">
+                    <i class="fas fa-bullseye service-icon"></i>
+                    <h3>ماموریت ما</h3>
+                    <p>ارائه راهکارهای جامع و پیشرفته در تمام زمینه‌های علوم کامپیوتر با تمرکز بر نوآوری، امنیت و کارایی.</p>
+                    <ul class="service-features">
+                        <li>توسعه راهکارهای نوآورانه مبتنی بر تحقیقات</li>
+                        <li>ارائه خدمات با استانداردهای جهانی</li>
+                        <li>پشتیبانی 24/7 توسط متخصصان مجرب</li>
+                        <li>تضمین امنیت و حریم خصوصی کامل</li>
+                        <li>همگام‌سازی با آخرین تکنولوژی‌های روز</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-eye service-icon"></i>
+                    <h3>چشم‌انداز</h3>
+                    <p>تبدیل شدن به مرجع برتر منطقه در ارائه راهکارهای تخصصی علوم کامپیوتر و فناوری اطلاعات.</p>
+                    <ul class="service-features">
+                        <li>پیشرو در تحقیقات و توسعه فناوری‌های نوین</li>
+                        <li>توسعه اکوسیستم دیجیتال یکپارچه</li>
+                        <li>ارزش‌آفرینی پایدار برای مشتریان</li>
+                        <li>توسعه بین‌المللی و حضور در بازارهای جهانی</li>
+                        <li>پرورش استعدادها و آموزش نسل آینده</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">خدمات تخصصی <span>NEXA</span></h2>
+            <div class="grid-3">
+                <!-- توسعه نرم‌افزار -->
+                <div class="service-card">
+                    <i class="fas fa-laptop-code service-icon"></i>
+                    <h3>توسعه نرم‌افزار</h3>
+                    <p>طراحی و توسعه نرم‌افزارهای سازمانی، وب‌سرویس‌ها و اپلیکیشن‌های پیشرفته با معماری مدرن.</p>
+                    <ul class="service-features">
+                        <li>توسعه Microservices & API</li>
+                        <li>معماری Cloud-Native</li>
+                        <li>DevOps & CI/CD Pipeline</li>
+                        <li>تست نرم‌افزار و QA</li>
+                        <li>مشاوره معماری نرم‌افزار</li>
+                    </ul>
+                </div>
+                
+                <!-- شبکه‌های کامپیوتری -->
+                <div class="service-card">
+                    <i class="fas fa-network-wired service-icon"></i>
+                    <h3>شبکه‌های کامپیوتری</h3>
+                    <p>طراحی، پیاده‌سازی و بهینه‌سازی شبکه‌های سازمانی، دیتاسنتر و زیرساخت‌های ارتباطی.</p>
+                    <ul class="service-features">
+                        <li>طراحی Network Infrastructure</li>
+                        <li>پیاده‌سازی SD-WAN & SDN</li>
+                        <li>بهینه‌سازی Performance</li>
+                        <li>Network Security & Firewall</li>
+                        <li>مانیتورینگ و Troubleshooting</li>
+                    </ul>
+                </div>
+                
+                <!-- امنیت سایبری -->
+                <div class="service-card">
+                    <i class="fas fa-shield-alt service-icon"></i>
+                    <h3>امنیت سایبری</h3>
+                    <p>ارائه راهکارهای جامع امنیت سایبری برای محافظت از دارایی‌های دیجیتال سازمان‌ها.</p>
+                    <ul class="service-features">
+                        <li>تست نفوذ و ارزیابی امنیتی</li>
+                        <li>مدیریت آسیب‌پذیری‌ها</li>
+                        <li>SOC & SIEM Implementation</li>
+                        <li>امنیت ابری و شبکه</li>
+                        <li>آموزش امنیت سایبری</li>
+                    </ul>
+                </div>
+                
+                <!-- هوش مصنوعی -->
+                <div class="service-card">
+                    <i class="fas fa-brain service-icon"></i>
+                    <h3>هوش مصنوعی و یادگیری ماشین</h3>
+                    <p>توسعه مدل‌های پیشرفته هوش مصنوعی و راهکارهای مبتنی بر یادگیری ماشین.</p>
+                    <ul class="service-features">
+                        <li>توسعه مدل‌های Deep Learning</li>
+                        <li>پردازش زبان طبیعی (NLP)</li>
+                        <li>بینایی کامپیوتر (Computer Vision)</li>
+                        <li>سیستم‌های توصیه‌گر</li>
+                        <li>اتوماسیون هوشمند فرآیندها</li>
+                    </ul>
+                </div>
+                
+                <!-- علم داده -->
+                <div class="service-card">
+                    <i class="fas fa-chart-bar service-icon"></i>
+                    <h3>علم داده و تحلیل‌گری</h3>
+                    <p>استخراج بینش‌های ارزشمند از داده‌ها و ارائه تحلیل‌های پیشرفته برای تصمیم‌گیری.</p>
+                    <ul class="service-features">
+                        <li>تحلیل داده‌های بزرگ (Big Data)</li>
+                        <li>هوش تجاری (Business Intelligence)</li>
+                        <li>داده‌کاوی و Pattern Recognition</li>
+                        <li>داشبوردهای تعاملی</li>
+                        <li>پیش‌بینی و Forecasting</li>
+                    </ul>
+                </div>
+                
+                <!-- اینترنت اشیاء -->
+                <div class="service-card">
+                    <i class="fas fa-satellite-dish service-icon"></i>
+                    <h3>اینترنت اشیاء (IoT)</h3>
+                    <p>طراحی و پیاده‌سازی راهکارهای مبتنی بر اینترنت اشیاء برای صنایع مختلف.</p>
+                    <ul class="service-features">
+                        <li>طراحی معماری IoT</li>
+                        <li>توسعه Firmware & Embedded Systems</li>
+                        <li>پلتفرم‌های مدیریت دستگاه‌ها</li>
+                        <li>تحلیل داده‌های سنسورها</li>
+                        <li>اتصال 5G & LPWAN</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section id="specialties">
+        <div class="container">
+            <h2 class="section-title">تخصص‌های <span>ویژه</span></h2>
+            
+            <!-- شبکه‌های کامپیوتری پیشرفته -->
+            <div class="specialty-section">
+                <h3 class="specialty-title">شبکه‌های کامپیوتری پیشرفته</h3>
+                <div class="network-topology" id="network-topology">
+                    <!-- Network visualization will be rendered here -->
+                </div>
+                <div class="grid-3">
+                    <div class="service-card">
+                        <i class="fas fa-cloud service-icon"></i>
+                        <h3>شبکه‌های نرم‌افزار محور (SDN)</h3>
+                        <p>پیاده‌سازی شبکه‌های مبتنی بر نرم‌افزار برای مدیریت پویا و انعطاف‌پذیر ترافیک شبکه.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-wifi service-icon"></i>
+                        <h3>شبکه‌های بی‌سیم پیشرفته</h3>
+                        <p>طراحی و بهینه‌سازی شبکه‌های Wi-Fi 6/7، 5G و شبکه‌های بی‌سیم سازمانی.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-virus service-icon"></i>
+                        <h3>امنیت شبکه</h3>
+                        <p>پیاده‌سازی راهکارهای امنیتی پیشرفته شامل NGFW، IPS/IDS و Zero Trust Architecture.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- هوش مصنوعی و یادگیری ماشین -->
+            <div class="specialty-section">
+                <h3 class="specialty-title">هوش مصنوعی و یادگیری ماشین</h3>
+                <div class="grid-3">
+                    <div class="service-card">
+                        <i class="fas fa-robot service-icon"></i>
+                        <h3>یادگیری عمیق (Deep Learning)</h3>
+                        <p>توسعه مدل‌های عصبی پیچیده برای کاربردهای پیشرفته در بینایی کامپیوتر و پردازش زبان.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-language service-icon"></i>
+                        <h3>پردازش زبان طبیعی (NLP)</h3>
+                        <p>ایجاد سیستم‌های فهم و تولید زبان طبیعی برای چت‌بات‌ها، ترجمه و تحلیل متن.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-eye service-icon"></i>
+                        <h3>بینایی کامپیوتر</h3>
+                        <p>توسعه الگوریتم‌های تشخیص و تحلیل تصویر برای کاربردهای صنعتی و امنیتی.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- امنیت سایبری -->
+            <div class="specialty-section">
+                <h3 class="specialty-title">امنیت سایبری پیشرفته</h3>
+                <div class="grid-3">
+                    <div class="service-card">
+                        <i class="fas fa-user-shield service-icon"></i>
+                        <h3>تست نفوذ پیشرفته</h3>
+                        <p>ارزیابی امنیتی جامع با شبیه‌سازی حملات واقعی برای شناسایی آسیب‌پذیری‌ها.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-bug service-icon"></i>
+                        <h3>ارزیابی آسیب‌پذیری</h3>
+                        <p>بررسی سیستماتیک ضعف‌های امنیتی در زیرساخت فناوری اطلاعات سازمان‌ها.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-first-aid service-icon"></i>
+                        <h3>پاسخ به حوادث امنیتی</h3>
+                        <p>خدمات پاسخ سریع و بازیابی برای حوادث امنیتی با حداقل زمان Downtime.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خدمات مالی و تریدینگ -->
+            <div class="specialty-section">
+                <h3 class="specialty-title">خدمات مالی و تریدینگ هوشمند</h3>
+                <div class="grid-3">
+                    <div class="service-card">
+                        <i class="fas fa-chart-line service-icon"></i>
+                        <h3>تحلیل الگوریتمی بازار</h3>
+                        <p>توسعه الگوریتم‌های پیشرفته برای تحلیل و پیش‌بینی بازارهای مالی.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-robot service-icon"></i>
+                        <h3>ربات‌های معاملاتی</h3>
+                        <p>طراحی و پیاده‌سازی ربات‌های معاملاتی هوشمند با استراتژی‌های پیچیده.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-wallet service-icon"></i>
+                        <h3>مدیریت ریسک و سرمایه</h3>
+                        <p>ارائه راهکارهای مدیریت ریسک و بهینه‌سازی سبد سرمایه‌گذاری.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بلاکچین و ارزهای دیجیتال -->
+            <div class="specialty-section">
+                <h3 class="specialty-title">بلاکچین و فناوری‌های غیرمتمرکز</h3>
+                <div class="grid-3">
+                    <div class="service-card">
+                        <i class="fas fa-link service-icon"></i>
+                        <h3>توسعه قراردادهای هوشمند</h3>
+                        <p>طراحی و پیاده‌سازی قراردادهای هوشمند بر بستر Ethereum، Solana و سایر پلتفرم‌ها.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-coins service-icon"></i>
+                        <h3>توسعه DApps</h3>
+                        <p>ایجاد اپلیکیشن‌های غیرمتمرکز با قابلیت‌های پیشرفته و امنیت بالا.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt service-icon"></i>
+                        <h3>امنیت بلاکچین</h3>
+                        <p>ارائه راهکارهای امنیتی برای پروتکل‌های بلاکچین و صرافی‌های ارز دیجیتال.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech-stack">
+        <div class="container">
+            <h2 class="section-title">تکنولوژی‌های <span>مورد استفاده</span></h2>
+            <div class="tech-stack">
+                <div class="tech-item">Python & Django</div>
+                <div class="tech-item">Java & Spring Boot</div>
+                <div class="tech-item">JavaScript/TypeScript</div>
+                <div class="tech-item">React & Angular</div>
+                <div class="tech-item">Node.js & Express</div>
+                <div class="tech-item">TensorFlow & PyTorch</div>
+                <div class="tech-item">Docker & Kubernetes</div>
+                <div class="tech-item">AWS & Azure</div>
+                <div class="tech-item">MySQL & PostgreSQL</div>
+                <div class="tech-item">MongoDB & Redis</div>
+                <div class="tech-item">Cisco & Juniper</div>
+                <div class="tech-item">Ansible & Terraform</div>
+                <div class="tech-item">Git & CI/CD</div>
+                <div class="tech-item">Solidity & Web3</div>
+                <div class="tech-item">ELK Stack</div>
+                <div class="tech-item">Prometheus & Grafana</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="container">
+            <h2 class="section-title">تیم <span>متخصصان</span></h2>
+            <div class="grid-2">
+                <div class="founder-card">
+                    <div class="founder-image">
+                        <img src="https://i.postimg.cc/9FvZt57p/PHOTe-O.jpg" alt="محمد احسان جاوید">
+                    </div>
+                    <h3 class="founder-name">انجینر محمد احسان جاوید</h3>
+                    <p class="founder-role">بنیان‌گذار و مدیرعامل - متخصص شبکه‌های کامپیوتری</p>
+                    <p>با بیش از 5 سال تجربه در زمینه شبکه‌های کامپیوتری و امنیت سایبری، انجینر محمد احسان جاوید تیم NEXA را رهبری می‌کند. تخصص اصلی ایشان در طراحی شبکه‌های نرم‌افزار محور (SDN) و امنیت شبکه‌های سازمانی است.</p>
+                    <div style="margin-top: 20px;">
+                        <span class="feature-badge">متخصص شبکه‌های کامپیوتری</span>
+                        <span class="feature-badge">هکر اخلاقی certified</span>
+                        <span class="feature-badge">معمار امنیت سایبری</span>
+                        <span class="feature-badge">مدرس دانشگاه</span>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-image">
+                        <img src="https://i.postimg.cc/4N7H9Lp3/Colorful-Digital-Marketing-Business-Logo-(1).png" alt="محترمه خانم ثنا">
+                    </div>
+                    <h3 class="founder-name"> محترمه خانم ثنا</h3>
+                    <p class="founder-role">معاون و مدیر عملیات -  هوش مصنوعی</p>
+                    <p>مدیریت عملیات و استراتژی‌های کسب‌وکار با تخصص در توسعه محصولات مبتنی بر هوش مصنوعی و علم داده. خانم ثنا با سابقه درخشان در تحقیقات هوش مصنوعی، تیم فنی NEXA را هدایت می‌کند.</p>
+                    <div style="margin-top: 20px;">
+                        <span class="feature-badge"> هوش مصنوعی</span>
+                        <span class="feature-badge"> داده</span>
+                        <span class="feature-badge">مدیریت پروژه‌های فناوری</span>
+                        <span class="feature-badge">محقق بین‌المللی</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats">
+        <div class="container">
+            <h2 class="section-title">دستاوردهای <span>NEXA</span></h2>
+            <div class="grid-4">
+                <div class="service-card" style="text-align: center;">
+                    <i class="fas fa-project-diagram service-icon"></i>
+                    <span class="stats-counter" data-target="750">0</span>
+                    <h3>پروژه تکمیل شده</h3>
+                </div>
+                <div class="service-card" style="text-align: center;">
+                    <i class="fas fa-user-shield service-icon"></i>
+                    <span class="stats-counter" data-target="250">0</span>
+                    <h3>مشتری راضی</h3>
+                </div>
+                <div class="service-card" style="text-align: center;">
+                    <i class="fas fa-users service-icon"></i>
+                    <span class="stats-counter" data-target="85">0</span>
+                    <h3>متخصصان</h3>
+                </div>
+                <div class="service-card" style="text-align: center;">
+                    <i class="fas fa-award service-icon"></i>
+                    <span class="stats-counter" data-target="8">0</span>
+                    <h3>سال تجربه</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">تماس با <span>ما</span></h2>
+            <div class="grid-2">
+                <div class="service-card">
+                    <h3 style="color: var(--color-primary-green); margin-bottom: 20px;">فرم درخواست مشاوره تخصصی</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">نام کامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">نام سازمان/شرکت</label>
+                            <input type="text" id="company" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">نوع خدمت مورد نیاز</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">انتخاب کنید</option>
+                                <option value="network">شبکه‌های کامپیوتری</option>
+                                <option value="security">امنیت سایبری</option>
+                                <option value="ai">هوش مصنوعی</option>
+                                <option value="data-science">علم داده</option>
+                                <option value="iot">اینترنت اشیاء</option>
+                                <option value="blockchain">بلاکچین</option>
+                                <option value="software">توسعه نرم‌افزار</option>
+                                <option value="consulting">مشاوره فناوری اطلاعات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">بودجه پیش‌بینی شده (دلار)</label>
+                            <select id="budget" class="form-control">
+                                <option value="">انتخاب کنید</option>
+                                <option value="1k-5k">1,000 - 5,000 $</option>
+                                <option value="5k-20k">5,000 - 20,000 $</option>
+                                <option value="20k-50k">20,000 - 50,000 $</option>
+                                <option value="50k+">بیش از 50,000 $</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">شرح پروژه و نیازمندی‌ها</label>
+                            <textarea id="message" class="form-control" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">ارسال درخواست مشاوره</button>
+                    </form>
+                </div>
+                <div class="service-card">
+                    <h3 style="color: var(--color-secondary-blue); margin-bottom: 20px;">اطلاعات تماس و پشتیبانی</h3>
+                    <div style="margin-bottom: 25px;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--color-accent-orange); margin-left: 10px;"></i>
+                        <strong>آدرس مرکزی:</strong> شهر نو،عزیزی تاور منزل 4 کابل، افغانستان
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <i class="fas fa-phone" style="color: var(--color-accent-orange); margin-left: 10px;"></i>
+                        <strong>تلفن:</strong> +93 795 669 831 | +93 730 112 114
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <i class="fas fa-envelope" style="color: var(--color-accent-orange); margin-left: 10px;"></i>
+                        <strong>ایمیل:</strong> nexaafg@info.com
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <i class="fas fa-globe" style="color: var(--color-accent-orange); margin-left: 10px;"></i>
+                        <strong>وبسایت:</strong> www.nexatech.af
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <h4 style="color: var(--color-text-light); margin-bottom: 15px;">ساعات کاری و پشتیبانی</h4>
+                        <p><strong>شنبه تا چهارشنبه:</strong> ۸:۰۰ صبح تا ۵:۰۰ عصر</p>
+                        <p><strong>پنجشنبه:</strong> ۸:۰۰ صبح تا ۱:۰۰ ظهر</p>
+                        <p><strong>پشتیبانی فوری:</strong> 24/7 از طریق تیکت و تلفن</p>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <h4 style="color: var(--color-text-light); margin-bottom: 15px;">دفاتر بین‌المللی</h4>
+                        <p><strong>دبی:</strong> دبی اینترنت سیتی، امارات</p>
+                        <p><strong>استانبول:</strong> منطقه فناوری، ترکیه</p>
+                        <p><strong>سیلیکون ولی:</strong> کالیفرنیا، آمریکا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CMS Modal -->
+    <div id="cms-modal" class="cms-modal">
+        <div class="cms-modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 style="text-align: center; color: var(--color-accent-orange); margin-bottom: 30px; font-size: 2.5rem;">
+                پنل مدیریت پیشرفته NEXA
+            </h2>
+
+            <div id="login-section">
+                <div class="cms-widget" style="max-width: 500px; margin: 0 auto;">
+                    <h4><i class="fas fa-lock"></i> ورود به سیستم مدیریت</h4>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">نام کاربری</label>
+                            <input type="text" id="username" class="form-control" placeholder="admin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">رمز عبور</label>
+                            <input type="password" id="password" class="form-control" placeholder="nexa123" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">ورود به سیستم</button>
+                    </form>
+                    <p id="login-message" style="margin-top: 15px; text-align: center; display: none;"></p>
+                </div>
+            </div>
+
+            <div id="admin-panel" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <div class="cms-tabs">
+                        <button class="cms-tab-btn active" data-tab="dashboard">پیشخوان</button>
+                        <button class="cms-tab-btn" data-tab="content">مدیریت محتوا</button>
+                        <button class="cms-tab-btn" data-tab="services">خدمات</button>
+                        <button class="cms-tab-btn" data-tab="specialties">تخصص‌ها</button>
+                        <button class="cms-tab-btn" data-tab="team">تیم</button>
+                        <button class="cms-tab-btn" data-tab="messages">پیام‌ها</button>
+                        <button class="cms-tab-btn" data-tab="analytics">آمار و گزارش</button>
+                        <button class="cms-tab-btn" data-tab="settings">تنظیمات</button>
+                    </div>
+                    <button id="logout-btn" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </button>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="cms-tab-content active">
+                    <div class="grid-3">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-chart-line"></i> آمار کلی سیستم</h4>
+                            <canvas id="stats-chart" style="max-height: 250px;"></canvas>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-bell"></i> اعلان‌ها و هشدارها</h4>
+                            <div id="notifications-list">
+                                <div style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <i class="fas fa-check-circle" style="color: var(--color-primary-green); margin-left: 10px;"></i>
+                                    سیستم در حالت عادی کار می‌کند
+                                </div>
+                                <div style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <i class="fas fa-info-circle" style="color: var(--color-secondary-blue); margin-left: 10px;"></i>
+                                    5 پیام جدید دریافت شده
+                                </div>
+                                <div style="padding: 10px;">
+                                    <i class="fas fa-sync-alt" style="color: var(--color-accent-orange); margin-left: 10px;"></i>
+                                    آخرین بروزرسانی: امروز ۱۴:۳۰
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-tachometer-alt"></i> وضعیت سیستم</h4>
+                            <p>سرور: <span style="color: var(--color-primary-green);">فعال</span></p>
+                            <p>دیتابیس: <span style="color: var(--color-primary-green);">متصل</span></p>
+                            <p>فضای ذخیره‌سازی: <span style="color: var(--color-accent-orange);">75%</span></p>
+                            <p>آخرین پشتیبان‌گیری: <span id="last-backup">2 ساعت پیش</span></p>
+                            <p>آخرین بروزرسانی: <span id="last-update">---</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Management Tab -->
+                <div id="content" class="cms-tab-content">
+                    <div class="grid-2">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-edit"></i> مدیریت محتوای اصلی</h4>
+                            <div class="form-group">
+                                <label>عنوان سایت</label>
+                                <input type="text" class="form-control" value="NEXA | مرجع کامل راهکارهای فناوری و علوم کامپیوتر">
+                            </div>
+                            <div class="form-group">
+                                <label>توضیحات متا</label>
+                                <textarea class="form-control" rows="3">NEXA ارائه‌دهنده راه‌حل‌های یکپارچه فناوری در تمام زمینه‌های علوم کامپیوتر - از شبکه‌های پیشرفته و امنیت سایبری تا هوش مصنوعی، داده‌کاوی و توسعه نرم‌افزار.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>کلمات کلیدی</label>
+                                <input type="text" class="form-control" value="شبکه کامپیوتری, امنیت سایبری, هوش مصنوعی, علم داده, اینترنت اشیاء, بلاکچین, توسعه نرم‌افزار, DevOps">
+                            </div>
+                            <button class="btn">ذخیره تغییرات</button>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-home"></i> مدیریت صفحه اصلی</h4>
+                            <div class="form-group">
+                                <label>عنوان اصلی (Hero)</label>
+                                <input type="text" class="form-control" value="پیشرفته‌ترین راهکارهای علوم کامپیوتر">
+                            </div>
+                            <div class="form-group">
+                                <label>متن توضیحی</label>
+                                <textarea class="form-control" rows="4">NEXA مرجع کامل خدمات تخصصی در تمام زمینه‌های علوم کامپیوتر - از شبکه‌های پیشرفته و امنیت سایبری تا هوش مصنوعی، داده‌کاوی، اینترنت اشیاء، بلاکچین و توسعه نرم‌افزارهای سازمانی.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>متن دکمه اصلی</label>
+                                <input type="text" class="form-control" value="شروع همکاری">
+                            </div>
+                            <div class="form-group">
+                                <label>تصویر پس‌زمینه</label>
+                                <input type="file" class="form-control" accept="image/*">
+                            </div>
+                            <button class="btn">بروزرسانی صفحه اصلی</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Management Tab -->
+                <div id="services" class="cms-tab-content">
+                    <div class="cms-widget">
+                        <h4><i class="fas fa-plus-circle"></i> افزودن خدمت جدید</h4>
+                        <div class="form-group">
+                            <label>عنوان خدمت</label>
+                            <input type="text" class="form-control" id="new-service-title" placeholder="مثال: توسعه شبکه‌های نرم‌افزار محور">
+                        </div>
+                        <div class="form-group">
+                            <label>دسته‌بندی</label>
+                            <select class="form-control" id="new-service-category">
+                                <option value="network">شبکه‌های کامپیوتری</option>
+                                <option value="security">امنیت سایبری</option>
+                                <option value="ai">هوش مصنوعی</option>
+                                <option value="data">علم داده</option>
+                                <option value="iot">اینترنت اشیاء</option>
+                                <option value="blockchain">بلاکچین</option>
+                                <option value="software">توسعه نرم‌افزار</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>توضیحات</label>
+                            <textarea class="form-control" id="new-service-desc" rows="3" placeholder="توضیح کامل خدمت"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>آیکون (Font Awesome)</label>
+                            <input type="text" class="form-control" id="new-service-icon" value="fas fa-network-wired">
+                        </div>
+                        <div class="form-group">
+                            <label>ویژگی‌ها (هر ویژگی در یک خط)</label>
+                            <textarea class="form-control" id="new-service-features" rows="4" placeholder="ویژگی اول
+ویژگی دوم
+ویژگی سوم"></textarea>
+                        </div>
+                        <button class="btn" onclick="addService()">افزودن خدمت</button>
+                    </div>
+                    <div class="cms-widget">
+                        <h4><i class="fas fa-list"></i> خدمات موجود</h4>
+                        <div id="services-list">
+                            <!-- Services will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialties Management Tab -->
+                <div id="specialties" class="cms-tab-content">
+                    <div class="grid-2">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-cogs"></i> مدیریت تخصص‌های ویژه</h4>
+                            <div class="form-group">
+                                <label>عنوان تخصص</label>
+                                <input type="text" class="form-control" value="شبکه‌های کامپیوتری پیشرفته">
+                            </div>
+                            <div class="form-group">
+                                <label>توضیحات تخصص</label>
+                                <textarea class="form-control" rows="3">طراحی، پیاده‌سازی و بهینه‌سازی شبکه‌های سازمانی، دیتاسنتر و زیرساخت‌های ارتباطی پیشرفته.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>رنگ تم تخصص</label>
+                                <input type="color" class="form-control" value="#00FFFF">
+                            </div>
+                            <button class="btn">ذخیره تخصص</button>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-project-diagram"></i> ویژوالیزیشن شبکه</h4>
+                            <div class="form-group">
+                                <label>تعداد Nodeها</label>
+                                <input type="number" class="form-control" value="8" min="3" max="15">
+                            </div>
+                            <div class="form-group">
+                                <label>نوع توپولوژی</label>
+                                <select class="form-control">
+                                    <option>ستاره‌ای (Star)</option>
+                                    <option>حلقه‌ای (Ring)</option>
+                                    <option>مش (Mesh)</option>
+                                    <option>درختی (Tree)</option>
+                                </select>
+                            </div>
+                            <button class="btn">بروزرسانی ویژوال</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Management Tab -->
+                <div id="team" class="cms-tab-content">
+                    <div class="grid-2">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-user-edit"></i> مدیریت بنیان‌گذاران</h4>
+                            <div class="form-group">
+                                <label>نام کامل</label>
+                                <input type="text" class="form-control" value="انجینرمحمد احسان جاوید">
+                            </div>
+                            <div class="form-group">
+                                <label>سمت و عنوان</label>
+                                <input type="text" class="form-control" value="بنیان‌گذار و مدیرعامل - متخصص شبکه‌های کامپیوتری">
+                            </div>
+                            <div class="form-group">
+                                <label>توضیحات پروفایل</label>
+                                <textarea class="form-control" rows="4">با بیش از 5 سال تجربه در زمینه شبکه‌های کامپیوتری و امنیت سایبری، انجینرمحمد احسان جاوید تیم NEXA را رهبری می‌کند. تخصص اصلی ایشان در طراحی شبکه‌های نرم‌افزار محور (SDN) و امنیت شبکه‌های سازمانی است.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>مهارت‌ها (با کاما جدا شود)</label>
+                                <input type="text" class="form-control" value="شبکه‌های کامپیوتری, امنیت سایبری, SDN, Network Architecture">
+                            </div>
+                            <div class="form-group">
+                                <label>آپلود تصویر پروفایل</label>
+                                <input type="file" class="form-control" accept="image/*">
+                            </div>
+                            <button class="btn">ذخیره تغییرات</button>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-users-cog"></i> مدیریت تیم متخصصان</h4>
+                            <div class="form-group">
+                                <label>تعداد کل متخصصان</label>
+                                <input type="number" class="form-control" value="85" min="1" max="500">
+                            </div>
+                            <div class="form-group">
+                                <label>توزیع تخصص‌ها (درصد)</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                    <div>
+                                        <label>شبکه و امنیت</label>
+                                        <input type="number" class="form-control" value="30" min="0" max="100">
+                                    </div>
+                                    <div>
+                                        <label>هوش مصنوعی</label>
+                                        <input type="number" class="form-control" value="25" min="0" max="100">
+                                    </div>
+                                    <div>
+                                        <label>توسعه نرم‌افزار</label>
+                                        <input type="number" class="form-control" value="20" min="0" max="100">
+                                    </div>
+                                    <div>
+                                        <label>علم داده</label>
+                                        <input type="number" class="form-control" value="15" min="0" max="100">
+                                    </div>
+                                    <div>
+                                        <label>اینترنت اشیاء</label>
+                                        <input type="number" class="form-control" value="10" min="0" max="100">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>مدارک و گواهینامه‌ها</label>
+                                <textarea class="form-control" rows="3" placeholder="هر گواهینامه در یک خط">Cisco CCIE
+CEH - Certified Ethical Hacker
+AWS Solutions Architect
+CISSP
+PhD in Computer Science</textarea>
+                            </div>
+                            <button class="btn">بروزرسانی اطلاعات تیم</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Tab -->
+                <div id="messages" class="cms-tab-content">
+                    <div class="cms-widget">
+                        <h4><i class="fas fa-inbox"></i> پیام‌های دریافتی</h4>
+                        <div style="margin-bottom: 20px;">
+                            <button class="btn btn-secondary" onclick="markAllAsRead()">
+                                <i class="fas fa-check-double"></i> علامت‌گذاری همه به عنوان خوانده شده
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportMessages()" style="margin-right: 10px;">
+                                <i class="fas fa-download"></i> خروجی Excel
+                            </button>
+                        </div>
+                        <div id="messages-container">
+                            <p>در حال بارگذاری پیام‌ها...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics" class="cms-tab-content">
+                    <div class="grid-2">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-chart-bar"></i> آمار بازدید و ترافیک</h4>
+                            <canvas id="visitors-chart" style="max-height: 300px;"></canvas>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-chart-pie"></i> توزیع درخواست‌های خدمات</h4>
+                            <canvas id="services-chart" style="max-height: 300px;"></canvas>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-map-marker-alt"></i> جغرافیای کاربران</h4>
+                            <canvas id="geo-chart" style="max-height: 300px;"></canvas>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-clock"></i> عملکرد سیستم</h4>
+                            <canvas id="performance-chart" style="max-height: 300px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings" class="cms-tab-content">
+                    <div class="grid-2">
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-cog"></i> تنظیمات سیستم</h4>
+                            <div class="form-group">
+                                <label>نام سازمان</label>
+                                <input type="text" class="form-control" value="NEXA Technologies">
+                            </div>
+                            <div class="form-group">
+                                <label>زبان پیش‌فرض</label>
+                                <select class="form-control">
+                                    <option>فارسی</option>
+                                    <option>English</option>
+                                    <option>Arabic</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>منطقه زمانی</label>
+                                <select class="form-control">
+                                    <option>Asia/Kabul (UTC+4:30)</option>
+                                    <option>Asia/Tehran (UTC+3:30)</option>
+                                    <option>UTC</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>قالب تاریخ</label>
+                                <select class="form-control">
+                                    <option>۱۴۰۳/۰۱/۰۱ (شمسی)</option>
+                                    <option>2024-01-01 (میلادی)</option>
+                                </select>
+                            </div>
+                            <button class="btn">ذخیره تنظیمات</button>
+                        </div>
+                        <div class="cms-widget">
+                            <h4><i class="fas fa-shield-alt"></i> امنیت و دسترسی</h4>
+                            <div class="form-group">
+                                <label>تغییر رمز عبور</label>
+                                <input type="password" class="form-control" placeholder="رمز عبور جدید">
+                            </div>
+                            <div class="form-group">
+                                <label>تکرار رمز عبور</label>
+                                <input type="password" class="form-control" placeholder="تکرار رمز عبور جدید">
+                            </div>
+                            <div class="form-group">
+                                <label>فعال‌سازی احراز هویت دو مرحله‌ای</label>
+                                <input type="checkbox" style="margin-left: 10px;"> فعال
+                            </div>
+                            <div class="form-group">
+                                <label>لاگ دسترسی‌ها</label>
+                                <select class="form-control">
+                                    <option>حفظ 30 روز</option>
+                                    <option>حفظ 90 روز</option>
+                                    <option>حفظ 1 سال</option>
+                                </select>
+                            </div>
+                            <button class="btn">بروزرسانی امنیت</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Three.js 3D Background
+        function init3DBackground() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('3d-background').appendChild(renderer.domElement);
+
+            // Create floating geometric shapes
+            const geometries = [
+                new THREE.TetrahedronGeometry(1, 0),
+                new THREE.OctahedronGeometry(1, 0),
+                new THREE.IcosahedronGeometry(1, 0),
+                new THREE.DodecahedronGeometry(1, 0)
+            ];
+
+            const materials = [
+                new THREE.MeshBasicMaterial({ color: 0x00ff7f, wireframe: true }),
+                new THREE.MeshBasicMaterial({ color: 0x00bfff, wireframe: true }),
+                new THREE.MeshBasicMaterial({ color: 0xffa500, wireframe: true }),
+                new THREE.MeshBasicMaterial({ color: 0x9d4edd, wireframe: true })
+            ];
+
+            const shapes = [];
+
+            for (let i = 0; i < 20; i++) {
+                const geometry = geometries[Math.floor(Math.random() * geometries.length)];
+                const material = materials[Math.floor(Math.random() * materials.length)];
+                const shape = new THREE.Mesh(geometry, material);
+                
+                shape.position.x = Math.random() * 100 - 50;
+                shape.position.y = Math.random() * 100 - 50;
+                shape.position.z = Math.random() * 100 - 50;
+                
+                shape.rotation.x = Math.random() * Math.PI;
+                shape.rotation.y = Math.random() * Math.PI;
+                
+                shapes.push(shape);
+                scene.add(shape);
+            }
+
+            camera.position.z = 50;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                shapes.forEach(shape => {
+                    shape.rotation.x += 0.005;
+                    shape.rotation.y += 0.008;
+                    shape.position.y += Math.sin(Date.now() * 0.001 + shape.position.x) * 0.01;
+                });
+                
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: "#00ff7f" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00bfff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+
+        // Network Topology Visualization
+        function initNetworkTopology() {
+            const container = document.getElementById('network-topology');
+            const nodes = [
+                { id: 'core', x: 50, y: 50, label: 'Core Switch' },
+                { id: 'dist1', x: 25, y: 25, label: 'Distribution 1' },
+                { id: 'dist2', x: 75, y: 25, label: 'Distribution 2' },
+                { id: 'server1', x: 15, y: 10, label: 'Server 1' },
+                { id: 'server2', x: 35, y: 10, label: 'Server 2' },
+                { id: 'user1', x: 65, y: 10, label: 'User Group 1' },
+                { id: 'user2', x: 85, y: 10, label: 'User Group 2' },
+                { id: 'firewall', x: 50, y: 75, label: 'Firewall' },
+                { id: 'internet', x: 50, y: 90, label: 'Internet' }
+            ];
+
+            const connections = [
+                { from: 'core', to: 'dist1' },
+                { from: 'core', to: 'dist2' },
+                { from: 'dist1', to: 'server1' },
+                { from: 'dist1', to: 'server2' },
+                { from: 'dist2', to: 'user1' },
+                { from: 'dist2', to: 'user2' },
+                { from: 'core', to: 'firewall' },
+                { from: 'firewall', to: 'internet' }
+            ];
+
+            // Create connections
+            connections.forEach(conn => {
+                const fromNode = nodes.find(n => n.id === conn.from);
+                const toNode = nodes.find(n => n.id === conn.to);
+                
+                const connection = document.createElement('div');
+                connection.className = 'connection';
+                
+                const length = Math.sqrt(
+                    Math.pow(toNode.x - fromNode.x, 2) + 
+                    Math.pow(toNode.y - fromNode.y, 2)
+                ) * 0.8; // 80% of container width
+                
+                const angle = Math.atan2(toNode.y - fromNode.y, toNode.x - fromNode.x) * 180 / Math.PI;
+                
+                connection.style.width = length + '%';
+                connection.style.left = (fromNode.x * 0.8 + 10) + '%';
+                connection.style.top = (fromNode.y * 0.8 + 10) + '%';
+                connection.style.transform = `rotate(${angle}deg)`;
+                
+                container.appendChild(connection);
+            });
+
+            // Create nodes
+            nodes.forEach(node => {
+                const nodeElement = document.createElement('div');
+                nodeElement.className = 'node';
+                nodeElement.style.left = (node.x * 0.8 + 6) + '%';
+                nodeElement.style.top = (node.y * 0.8 + 6) + '%';
+                nodeElement.innerHTML = `<small>${node.label}</small>`;
+                container.appendChild(nodeElement);
+            });
+        }
+
+        // CMS Data Management
+        let cmsData = {
+            services: JSON.parse(localStorage.getItem('nexa_services') || JSON.stringify([
+                { 
+                    id: 1, 
+                    title: 'توسعه نرم‌افزار', 
+                    icon: 'fas fa-laptop-code', 
+                    description: 'طراحی و توسعه نرم‌افزارهای سازمانی، وب‌سرویس‌ها و اپلیکیشن‌های پیشرفته با معماری مدرن.',
+                    category: 'software',
+                    features: ['توسعه Microservices & API', 'معماری Cloud-Native', 'DevOps & CI/CD Pipeline', 'تست نرم‌افزار و QA', 'مشاوره معماری نرم‌افزار']
+                },
+                { 
+                    id: 2, 
+                    title: 'شبکه‌های کامپیوتری', 
+                    icon: 'fas fa-network-wired', 
+                    description: 'طراحی، پیاده‌سازی و بهینه‌سازی شبکه‌های سازمانی، دیتاسنتر و زیرساخت‌های ارتباطی.',
+                    category: 'network',
+                    features: ['طراحی Network Infrastructure', 'پیاده‌سازی SD-WAN & SDN', 'بهینه‌سازی Performance', 'Network Security & Firewall', 'مانیتورینگ و Troubleshooting']
+                }
+            ])),
+            stats: JSON.parse(localStorage.getItem('nexa_stats') || JSON.stringify({
+                projects: 750,
+                clients: 250,
+                team: 85,
+                experience: 8
+            })),
+            messages: JSON.parse(localStorage.getItem('nexa_messages') || '[]')
+        };
+
+        // Utility Functions
+        const saveCMSData = () => {
+            localStorage.setItem('nexa_services', JSON.stringify(cmsData.services));
+            localStorage.setItem('nexa_stats', JSON.stringify(cmsData.stats));
+            localStorage.setItem('nexa_messages', JSON.stringify(cmsData.messages));
+        };
+
+        const animateValue = (element, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize 3D Background
+            init3DBackground();
+            
+            // Initialize Network Topology
+            initNetworkTopology();
+
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            const burger = document.querySelector('.burger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            burger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                burger.classList.toggle('active');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close mobile menu if open
+                        navLinks.classList.remove('active');
+                        burger.classList.remove('active');
+                    }
+                });
+            });
+
+            // Animate stats counters
+            const statsSection = document.getElementById('stats');
+            const statCounters = document.querySelectorAll('.stats-counter');
+            let statsAnimated = false;
+
+            const animateStats = () => {
+                if (statsAnimated) return;
+                
+                const rect = statsSection.getBoundingClientRect();
+                const isVisible = (rect.top <= window.innerHeight - 100) && (rect.bottom >= 0);
+
+                if (isVisible) {
+                    statCounters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateValue(counter, 0, target, 2000);
+                    });
+                    statsAnimated = true;
+                }
+            };
+
+            window.addEventListener('scroll', animateStats);
+            animateStats(); // Check on load
+
+            // Animate on scroll
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const checkAnimation = () => {
+                animateElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animated');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', checkAnimation);
+            checkAnimation(); // Check on load
+
+            // CMS Modal functionality
+            const cmsModal = document.getElementById('cms-modal');
+            const openCmsBtn = document.getElementById('open-cms-btn');
+            const closeBtn = document.querySelector('.close-btn');
+            const loginForm = document.getElementById('login-form');
+            const adminPanel = document.getElementById('admin-panel');
+            const loginSection = document.getElementById('login-section');
+            const logoutBtn = document.getElementById('logout-btn');
+            const tabButtons = document.querySelectorAll('.cms-tab-btn');
+            const tabContents = document.querySelectorAll('.cms-tab-content');
+
+            // Open CMS Modal
+            openCmsBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                cmsModal.style.display = 'block';
+            });
+
+            // Close CMS Modal
+            closeBtn.addEventListener('click', () => {
+                cmsModal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            cmsModal.addEventListener('click', (e) => {
+                if (e.target === cmsModal) {
+                    cmsModal.style.display = 'none';
+                }
+            });
+
+            // Tab switching
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to current button and content
+                    button.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Load tab-specific data
+                    if (tabId === 'services') {
+                        loadServicesList();
+                    } else if (tabId === 'messages') {
+                        loadMessages();
+                    } else if (tabId === 'analytics') {
+                        loadAnalytics();
+                    }
+                });
+            });
+
+            // Login functionality
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const loginMessage = document.getElementById('login-message');
+
+                if (username === 'admin' && password === 'nexa123') {
+                    loginSection.style.display = 'none';
+                    adminPanel.style.display = 'block';
+                    loginMessage.style.display = 'none';
+                    loginMessage.textContent = '';
+                    loadServicesList();
+                    loadAnalytics();
+                } else {
+                    loginMessage.textContent = 'نام کاربری یا رمز عبور اشتباه است!';
+                    loginMessage.style.display = 'block';
+                    loginMessage.style.color = 'var(--color-security-red)';
+                }
+            });
+
+            // Logout functionality
+            logoutBtn.addEventListener('click', () => {
+                adminPanel.style.display = 'none';
+                loginSection.style.display = 'block';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            });
+
+            // Contact form submission
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    company: document.getElementById('company').value,
+                    service: document.getElementById('service').value,
+                    budget: document.getElementById('budget').value,
+                    message: document.getElementById('message').value,
+                    timestamp: new Date().toLocaleString('fa-IR'),
+                    read: false
+                };
+                
+                cmsData.messages.push(formData);
+                saveCMSData();
+                
+                alert('پیام شما با موفقیت ارسال شد! در اسرع وقت با شما تماس خواهیم گرفت.');
+                contactForm.reset();
+            });
+
+            // Service management functions
+            window.addService = function() {
+                const title = document.getElementById('new-service-title').value;
+                const category = document.getElementById('new-service-category').value;
+                const desc = document.getElementById('new-service-desc').value;
+                const icon = document.getElementById('new-service-icon').value;
+                const features = document.getElementById('new-service-features').value.split('\n').filter(f => f.trim());
+
+                if (title && desc && icon) {
+                    const newService = {
+                        id: Date.now(),
+                        title: title,
+                        category: category,
+                        description: desc,
+                        icon: icon,
+                        features: features
+                    };
+                    
+                    cmsData.services.push(newService);
+                    saveCMSData();
+                    loadServicesList();
+                    
+                    // Reset form
+                    document.getElementById('new-service-title').value = '';
+                    document.getElementById('new-service-desc').value = '';
+                    document.getElementById('new-service-icon').value = 'fas fa-code';
+                    document.getElementById('new-service-features').value = '';
+                    
+                    alert('خدمت جدید با موفقیت اضافه شد!');
+                } else {
+                    alert('لطفاً تمام فیلدهای ضروری را پر کنید.');
+                }
+            };
+
+            function loadServicesList() {
+                const servicesList = document.getElementById('services-list');
+                servicesList.innerHTML = '';
+                
+                cmsData.services.forEach(service => {
+                    const serviceElement = document.createElement('div');
+                    serviceElement.className = 'service-item';
+                    serviceElement.style.cssText = `
+                        padding: 20px;
+                        border: 1px solid rgba(255,255,255,0.1);
+                        border-radius: 8px;
+                        margin-bottom: 15px;
+                        background: rgba(255,255,255,0.05);
+                    `;
+                    
+                    serviceElement.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div style="flex: 1;">
+                                <h5 style="margin: 0 0 10px 0; color: var(--color-text-light); display: flex; align-items: center;">
+                                    <i class="${service.icon}" style="margin-left: 10px; color: var(--color-primary-green);"></i>
+                                    ${service.title}
+                                    <span style="background: var(--color-dark-surface); padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-right: 10px;">
+                                        ${service.category}
+                                    </span>
+                                </h5>
+                                <p style="margin: 0 0 10px 0; color: var(--color-text-muted); font-size: 0.9rem;">
+                                    ${service.description}
+                                </p>
+                                <div style="font-size: 0.8rem; color: var(--color-text-muted);">
+                                    <strong>ویژگی‌ها:</strong> ${service.features.join(' • ')}
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn btn-secondary" onclick="editService(${service.id})" style="padding: 8px 15px; font-size: 0.9rem;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-secondary" onclick="deleteService(${service.id})" style="padding: 8px 15px; font-size: 0.9rem; background: var(--color-security-red);">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    servicesList.appendChild(serviceElement);
+                });
+            }
+
+            window.deleteService = function(id) {
+                if (confirm('آیا از حذف این خدمت اطمینان دارید؟ این عمل غیرقابل بازگشت است.')) {
+                    cmsData.services = cmsData.services.filter(service => service.id !== id);
+                    saveCMSData();
+                    loadServicesList();
+                }
+            };
+
+            window.editService = function(id) {
+                const service = cmsData.services.find(s => s.id === id);
+                if (service) {
+                    document.getElementById('new-service-title').value = service.title;
+                    document.getElementById('new-service-category').value = service.category;
+                    document.getElementById('new-service-desc').value = service.description;
+                    document.getElementById('new-service-icon').value = service.icon;
+                    document.getElementById('new-service-features').value = service.features.join('\n');
+                    
+                    // Switch to services tab
+                    document.querySelector('[data-tab="services"]').click();
+                    
+                    alert('اطلاعات خدمت در فرم ویرایش قرار گرفت. پس از ویرایش، دکمه "افزودن خدمت" را بزنید.');
+                }
+            };
+
+            function loadMessages() {
+                const messagesContainer = document.getElementById('messages-container');
+                
+                if (cmsData.messages.length === 0) {
+                    messagesContainer.innerHTML = '<p>هیچ پیامی دریافت نشده است.</p>';
+                    return;
+                }
+                
+                messagesContainer.innerHTML = '';
+                
+                cmsData.messages.forEach((message, index) => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = 'message-item';
+                    messageElement.style.cssText = `
+                        padding: 20px;
+                        border: 1px solid rgba(255,255,255,0.1);
+                        border-radius: 8px;
+                        margin-bottom: 15px;
+                        background: ${message.read ? 'rgba(255,255,255,0.02)' : 'rgba(0,255,127,0.05)'};
+                        border-left: 4px solid ${message.read ? 'var(--color-text-muted)' : 'var(--color-primary-green)'};
+                    `;
+                    
+                    messageElement.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <div>
+                                <strong style="color: var(--color-primary-green);">${message.name}</strong>
+                                ${message.company ? `<span style="color: var(--color-text-muted); margin-right: 15px;"> - ${message.company}</span>` : ''}
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <span style="color: var(--color-text-muted); font-size: 0.9rem;">${message.timestamp}</span>
+                                ${!message.read ? '<span style="background: var(--color-primary-green); color: var(--color-dark-bg); padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">جدید</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <strong>ایمیل:</strong> ${message.email} | 
+                            <strong>خدمت:</strong> ${message.service}
+                            ${message.budget ? ` | <strong>بودجه:</strong> ${message.budget}` : ''}
+                        </div>
+                        <div>
+                            <strong>پیام:</strong>
+                            <p style="margin: 5px 0 0; color: var(--color-text-muted); line-height: 1.6;">${message.message}</p>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="btn btn-secondary" onclick="markMessageAsRead(${index})" style="padding: 5px 10px; font-size: 0.8rem;">
+                                ${message.read ? 'علامت به عنوان خوانده نشده' : 'علامت به عنوان خوانده شده'}
+                            </button>
+                            <button class="btn btn-secondary" onclick="deleteMessage(${index})" style="padding: 5px 10px; font-size: 0.8rem; background: var(--color-security-red);">
+                                حذف پیام
+                            </button>
+                        </div>
+                    `;
+                    
+                    messagesContainer.appendChild(messageElement);
+                });
+            }
+
+            window.markMessageAsRead = function(index) {
+                cmsData.messages[index].read = !cmsData.messages[index].read;
+                saveCMSData();
+                loadMessages();
+            };
+
+            window.deleteMessage = function(index) {
+                if (confirm('آیا از حذف این پیام اطمینان دارید؟')) {
+                    cmsData.messages.splice(index, 1);
+                    saveCMSData();
+                    loadMessages();
+                }
+            };
+
+            window.markAllAsRead = function() {
+                cmsData.messages.forEach(message => message.read = true);
+                saveCMSData();
+                loadMessages();
+            };
+
+            window.exportMessages = function() {
+                alert('در نسخه واقعی، این عملکرد فایل Excel از پیام‌ها را ایجاد و دانلود می‌کند.');
+            };
+
+            function loadAnalytics() {
+                // Stats Chart
+                const statsCtx = document.getElementById('stats-chart').getContext('2d');
+                new Chart(statsCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور'],
+                        datasets: [{
+                            label: 'بازدید ماهانه',
+                            data: [320, 450, 380, 520, 470, 600],
+                            borderColor: 'var(--color-primary-green)',
+                            backgroundColor: 'rgba(0, 255, 127, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: { color: 'var(--color-text-light)' }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: { color: 'var(--color-text-muted)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            y: {
+                                ticks: { color: 'var(--color-text-muted)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        }
+                    }
+                });
+
+                // Visitors Chart
+                const visitorsCtx = document.getElementById('visitors-chart').getContext('2d');
+                new Chart(visitorsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['وب‌سایت', 'موبایل', 'تبلت', 'دسکتاپ'],
+                        datasets: [{
+                            label: 'تعداد بازدید',
+                            data: [650, 420, 180, 350],
+                            backgroundColor: [
+                                'rgba(0, 255, 127, 0.7)',
+                                'rgba(0, 191, 255, 0.7)',
+                                'rgba(255, 165, 0, 0.7)',
+                                'rgba(157, 78, 221, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: { color: 'var(--color-text-light)' }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: { color: 'var(--color-text-muted)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            },
+                            y: {
+                                ticks: { color: 'var(--color-text-muted)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' }
+                            }
+                        }
+                    }
+                });
+
+                // Services Chart
+                const servicesCtx = document.getElementById('services-chart').getContext('2d');
+                new Chart(servicesCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['شبکه', 'امنیت', 'هوش مصنوعی', 'توسعه نرم‌افزار', 'علم داده', 'اینترنت اشیاء'],
+                        datasets: [{
+                            data: [25, 20, 18, 15, 12, 10],
+                            backgroundColor: [
+                                'rgba(0, 255, 255, 0.7)',
+                                'rgba(255, 68, 68, 0.7)',
+                                'rgba(157, 78, 221, 0.7)',
+                                'rgba(0, 255, 127, 0.7)',
+                                'rgba(32, 178, 170, 0.7)',
+                                'rgba(80, 200, 120, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: 'var(--color-text-light)' }
+                            }
+                        }
+                    }
+                });
+
+                // Performance Chart
+                const performanceCtx = document.getElementById('performance-chart').getContext('2d');
+                new Chart(performanceCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['سرعت', 'امنیت', 'قابلیت اطمینان', 'مقیاس‌پذیری', 'پشتیبانی', 'قیمت'],
+                        datasets: [{
+                            label: 'عملکرد سیستم',
+                            data: [90, 95, 88, 85, 92, 80],
+                            backgroundColor: 'rgba(0, 255, 127, 0.2)',
+                            borderColor: 'var(--color-primary-green)',
+                            pointBackgroundColor: 'var(--color-primary-green)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            r: {
+                                angleLines: { color: 'rgba(255,255,255,0.1)' },
+                                grid: { color: 'rgba(255,255,255,0.1)' },
+                                pointLabels: { color: 'var(--color-text-light)' },
+                                ticks: { color: 'var(--color-text-muted)', backdropColor: 'transparent' }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: { color: 'var(--color-text-light)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Initialize services list
+            loadServicesList();
+        });
+    </script>
+</body>
+</html>
